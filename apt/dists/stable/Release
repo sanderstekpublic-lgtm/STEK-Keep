@@ -1,0 +1,19 @@
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Thu, 24 Dec 2026 07:16:25 +0000
+Label: Keep
+Origin: SandersTek
+Suite: stable
+MD5Sum:
+ b283eac521be4a2fbd1e068ef2d258cb              942 main/binary-amd64/Packages
+ eb0aef158aee33d54725ea2ef3931d67              588 main/binary-amd64/Packages.gz
+SHA1:
+ f269d49cf787ce846fae46650a1ced1d17935e45              942 main/binary-amd64/Packages
+ 5138594ee1967a2c754327731353726f591cfaad              588 main/binary-amd64/Packages.gz
+SHA256:
+ 13dd1cc623b292a74ea115ac24d794b6d9dd78b3664c107f578ee838d905e75c              942 main/binary-amd64/Packages
+ 0afa926a4fee4a03eae3e9e65c26be0ea50b75af832ae7e5262d50afb1d480b1              588 main/binary-amd64/Packages.gz
+SHA512:
+ 51a259ddadd61924fe24150f97e682786a6368bc84cf27a09818acc63c589d4ff55fb43721e8f9f03ee506ce216d2eb62836be9cbe63ee319f0353f50b5e3766              942 main/binary-amd64/Packages
+ 618a49d5cbde8bd330a37cfceeee4b4dfbb875679587db753005c9c336218b86aed6ddd2b9781e58dbd3145255af225ed23bb41fb12355e8358e12573f733c51              588 main/binary-amd64/Packages.gz

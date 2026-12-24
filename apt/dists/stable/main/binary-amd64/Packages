@@ -1,0 +1,18 @@
+Package: sanderstek-keep
+Version: 1:1.1.2+2136-1
+Architecture: amd64
+Maintainer: SandersTek <370295402+sanderstekpublic-lgtm@users.noreply.github.com>
+Installed-Size: 72592
+Depends: libc6, libstdc++6, libgcc-s1, libgtk-3-0t64, libsecret-1-0, libssl3t64, libegl1, libgl1, libgstreamer1.0-0, libgstreamer-plugins-base1.0-0, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gnome-keyring | org.freedesktop.secrets
+Filename: pool/main/s/sanderstek-keep/sanderstek-keep_1.1.2+2136-1_amd64.deb
+Size: 19687016
+MD5sum: 20716b1c34ccfce4072c0b8cc6968b66
+SHA1: 6acadcff28452498b23b3a07b3a142d8958a5beb
+SHA256: d5630d5163b95ce35895ace9f2a297aab40e2e8ce066b8d36537665fe4157776
+Section: games
+Priority: optional
+Homepage: https://github.com/sanderstekpublic-lgtm/STEK-Keep
+Description: Private AI roleplay and companionship for adults
+ Keep stores Figures and conversations in an encrypted local vault and
+ connects to the model provider you select.
+
