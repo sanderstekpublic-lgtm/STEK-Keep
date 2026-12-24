@@ -1,0 +1,8 @@
+-xc++
+-std=c++17
+-DUNICODE
+-D_UNICODE
+-D_HAS_EXCEPTIONS=0
+-I..
+-I../flutter/ephemeral
+-I../flutter/ephemeral/cpp_client_wrapper/include

@@ -1,0 +1,8 @@
+Actor	arliai	DeepSeek-V4.1-Flash-1017
+Actor	arliai	Qwen3.8-27B
+Actor	arliai	GLM-4.7
+Actor	arliai	Gemma-4-31B-Adetayo
+Actor	arliai	Gemma-4-31B-Agares-v1
+Director	arliai	DeepSeek-V4.1-Flash-1017
+Director	arliai	Qwen3.8-27B
+Director	arliai	GLM-4.7

@@ -1,0 +1,76 @@
+name: keep
+description: Keep for Windows, Android and Ubuntu.
+publish_to: none
+version: 1.1.2+2136
+environment:
+  sdk: '>=3.12.0 <4.0.0'
+  # The Windows engine of 3.50.0 and 3.50.1 crashes when a photo is decoded while a frame is shown.
+  flutter: '>=3.50.2'
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_ui: ^1.1.7
+  material_ui: ^1.11.1
+  sqlite_async: ^0.14.8
+  sqlite3: ^3.9.2
+  flutter_secure_storage: ^11.2.0
+  flutter_tts: ^4.2.5
+  file_selector: ^1.1.0
+  flutter_file_dialog: ^3.3.6
+  path_provider: ^2.1.6
+  crypto: ^3.0.6
+  ffi: ^2.2.0
+  cryptography: ^2.9.0
+  sherpa_onnx: 2.0.4
+  audioplayers: ^6.8.1
+  archive: ^4.7.1
+  record: ^7.2.0
+  unorm_dart: ^0.3.4
+  zxing2: ^0.2.4
+  yaml: ^3.1.3
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  # Test doubles for the platform interfaces the vault tests mock.
+  flutter_secure_storage_platform_interface: ^2.1.1
+  path_provider_platform_interface: ^2.1.2
+  plugin_platform_interface: ^2.1.8
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/model-recommendations.tsv
+    - assets/provider-research.txt
+    - assets/keep-mark.png
+    - assets/licenses/
+  shaders:
+    - shaders/midnight.frag
+  fonts:
+    - family: Geist
+      fonts:
+        - asset: assets/fonts/Geist-Regular.ttf
+        - asset: assets/fonts/Geist-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Geist-Bold.ttf
+          weight: 700
+    - family: Plus Jakarta Sans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+        - asset: assets/fonts/PlusJakartaSans-Italic.ttf
+          style: italic
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-BoldItalic.ttf
+          style: italic
+          weight: 700
+    - family: Space Grotesk
+      fonts:
+        - asset: assets/fonts/SpaceGrotesk-Medium.ttf
+          weight: 500
+    - family: JetBrains Mono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Regular.ttf

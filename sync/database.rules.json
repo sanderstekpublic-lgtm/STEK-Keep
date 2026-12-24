@@ -1,0 +1,101 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "islands3": {
+      "$owner": {
+        ".read": "auth != null && !root.child('islands3').child($owner).child('retired').exists() && root.child('islands3').child($owner).child('control/grants').child(auth.uid).exists()",
+        ".write": "auth != null && !newData.exists() && (data.child('retired').val() == true || (data.child('control/grants').child(auth.uid).exists() && auth.uid != data.child('control/rescue').val())) || auth != null && !root.child('islands3').child($owner).child('retired').exists() && root.child('islands3').child($owner).child('control/grants').child(auth.uid).exists() && auth.uid != root.child('islands3').child($owner).child('control/rescue').val() && newData.child('retired').val() == true && !newData.child('control').exists() && !newData.child('objects').exists() && !newData.child('frames').exists() && !newData.child('leases').exists() && !newData.child('invites').exists() && newData.child('finalHead').val() == data.child('control/head/hash').val() && newData.child('finalRev').val() == data.child('control/rev').val()",
+        "retired": {
+          ".validate": "newData.val() == true",
+          ".read": "auth != null && data.val()==true"
+        },
+        "control": {
+          ".write": "auth != null && !root.child('islands3').child($owner).child('retired').exists() && newData.exists() && ((!data.exists() && auth.uid == $owner && newData.child('rev').val() == 1 && newData.child('head/n').val() == 0 && newData.child('head/hash').val() == 'genesis' && newData.child('grants').child(auth.uid).exists()) || (data.child('grants').child(auth.uid).exists() && newData.child('rev').val() == data.child('rev').val()+1 && newData.child('head/n').val() == data.child('head/n').val() && newData.child('head/hash').val() == data.child('head/hash').val() && newData.child('head/by').val() == data.child('head/by').val() && newData.child('head/rev').val() == data.child('head/rev').val()))",
+          ".validate": "newData.hasChildren(['rev','digest','rescue','head','grants']) && newData.child('rescue').isString() && newData.child('grants').child(newData.child('rescue').val()).exists()",
+          "rev": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 4096"
+          },
+          "digest": {
+            ".validate": "newData.isString() && newData.val().length == 43"
+          },
+          "rescue": {
+            ".validate": "newData.isString()"
+          },
+          "head": {
+            ".write": "auth != null && !root.child('islands3').child($owner).child('retired').exists() && root.child('islands3').child($owner).child('control/grants').child(auth.uid).exists() && auth.uid != root.child('islands3').child($owner).child('control/rescue').val() && newData.child('rev').val() == data.parent().child('rev').val() && newData.child('by').val() == auth.uid && newData.child('n').val() == data.child('n').val()+1",
+            ".validate": "newData.hasChildren(['n','hash','rev','by']) && newData.child('n').isNumber() && newData.child('rev').isNumber() && newData.child('by').isString() && newData.child('hash').isString() && (newData.child('n').val()==0 || newData.child('hash').val().length==43)"
+          },
+          "grants": {
+            "$uid": {
+              ".read": "auth != null && auth.uid == $uid",
+              ".validate": "newData.hasChildren(['0','1']) && newData.child('0').isString() && newData.child('1').isString()"
+            }
+          },
+          "$other": {
+            ".validate": false
+          },
+          ".read": "auth != null && !data.exists()"
+        },
+        "leases": {
+          "$alias": {
+            ".write": "auth != null && !root.child('islands3').child($owner).child('retired').exists() && root.child('islands3').child($owner).child('control/grants').child(auth.uid).exists() && auth.uid != root.child('islands3').child($owner).child('control/rescue').val() && (!newData.exists() || (newData.child('by').val() == auth.uid && newData.child('rev').val() == root.child('islands3').child($owner).child('control/rev').val()))",
+            ".validate": "newData.hasChildren(['by','rev','box','sig']) && newData.child('box').isString() && newData.child('sig').isString()"
+          }
+        },
+        "invites": {
+          "$locator": {
+            ".write": "auth != null && !root.child('islands3').child($owner).child('retired').exists() && root.child('islands3').child($owner).child('control/grants').child(auth.uid).exists() && auth.uid != root.child('islands3').child($owner).child('control/rescue').val() && (!newData.exists() || (!data.exists() && newData.child('expires').isNumber() && newData.child('expires').val()>now && newData.child('expires').val()<=now+900000 && !newData.child('request').exists()))",
+            "request": {
+              ".write": "auth != null && !root.child('islands3').child($owner).child('retired').exists() && data.parent().child('expires').val()>now && newData.child('by').val()==auth.uid && (!data.exists() || data.child('by').val()==auth.uid)",
+              ".validate": "newData.hasChildren(['box','by']) && newData.child('box').isString() && newData.child('box').val().length <= 8192",
+              "$other": {
+                ".validate": "$other == 'box' || $other == 'by'"
+              }
+            },
+            "$other": {
+              ".validate": "$other == 'expires'"
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        },
+        "objects": {
+          "$ref": {
+            ".write": "auth != null && !root.child('islands3').child($owner).child('retired').exists() && root.child('islands3').child($owner).child('control/grants').child(auth.uid).exists() && auth.uid != root.child('islands3').child($owner).child('control/rescue').val() && (!newData.exists() || !data.exists())",
+            ".validate": "newData.hasChild('parts')",
+            "parts": {
+              "$part": {
+                ".validate": "newData.isString() && newData.val().length <= 4194304"
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "frames": {
+          "$ref": {
+            ".write": "auth != null && !root.child('islands3').child($owner).child('retired').exists() && root.child('islands3').child($owner).child('control/grants').child(auth.uid).exists() && auth.uid != root.child('islands3').child($owner).child('control/rescue').val() && (!newData.exists() || !data.exists())",
+            ".validate": "newData.hasChild('parts')",
+            "parts": {
+              "$part": {
+                ".validate": "newData.isString() && newData.val().length <= 4194304"
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "finalHead": {
+          ".validate": "newData.isString() && newData.parent().child('retired').val()==true"
+        },
+        "finalRev": {
+          ".validate": "newData.isNumber() && newData.parent().child('retired').val()==true"
+        }
+      }
+    }
+  }
+}

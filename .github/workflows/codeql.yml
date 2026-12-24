@@ -1,0 +1,114 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '23 7 * * 1'
+  workflow_dispatch:
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: c-cpp
+            runner: windows-2025
+          - language: java-kotlin
+            runner: ubuntu-24.04
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Check the same Bash environment used by flutter-action before downloading the SDK.
+      - name: Check bootstrap tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools=(git curl jq awk sed basename chmod mkdir rm cmake ninja)
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            tools+=(cygpath)
+          else
+            tools+=(tar xz)
+          fi
+          for tool in "${tools[@]}"; do
+            command -v "$tool" || { echo "::error::Missing bootstrap tool: $tool"; exit 1; }
+          done
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            # Git for Windows no longer supplies unzip. v2.24.0 can use Windows' ZIP reader.
+            command -v unzip || echo "No unzip on PATH; using Windows tar.exe"
+            "$(cygpath --sysdir)/tar.exe" --version
+          fi
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version: '3.50.4'
+
+      - name: Set up Android JDK
+        if: matrix.language == 'java-kotlin'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21.0.13'
+
+      # Reuse Maven downloads across fresh runners. CodeQL must still trace compilation.
+      - name: Restore Android dependencies
+        if: matrix.language == 'java-kotlin'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            !~/.gradle/caches/modules-2/**/*.lock
+            !~/.gradle/caches/modules-2/gc.properties
+          key: keep-maven-v1-${{ runner.os }}-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/wrapper/gradle-wrapper.properties', 'pubspec.lock', '.github/workflows/codeql.yml') }}
+          restore-keys: |
+            keep-maven-v1-${{ runner.os }}-
+
+      - name: Prepare Android toolchain
+        if: matrix.language == 'java-kotlin'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          flutter config --jdk-dir "$env:JAVA_HOME"
+          & "$env:ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358'
+
+      - name: Restore locked Flutter dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: manual
+
+      # Keep the manual builds aligned with docs/development.md.
+      - name: Build Windows x64 debug
+        if: matrix.language == 'c-cpp'
+        run: |
+          ./migration/Build-Native.ps1 -Platform Windows -MingwGcc C:/mingw64/bin/gcc.exe
+          flutter build windows --debug --no-pub
+
+      - name: Build Android ARM64 debug
+        if: matrix.language == 'java-kotlin'
+        run: |
+          ./migration/Build-Native.ps1 -Platform Android
+          flutter build apk --debug --split-per-abi --target-platform android-arm64 --no-pub
+
+      - name: Perform CodeQL analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}

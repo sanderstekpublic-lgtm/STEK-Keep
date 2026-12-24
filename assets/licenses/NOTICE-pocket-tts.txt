@@ -1,0 +1,7 @@
+Pocket TTS
+
+Keep Reconstruction can generate a Figure's voice locally with Pocket TTS, a text-to-speech model by Kyutai
+(https://github.com/kyutai-labs/pocket-tts), used under the Creative Commons Attribution 4.0 International
+licence (LICENSE-CC-BY-4.0.txt). Keep downloads the ONNX export published with sherpa-onnx
+(sherpa-onnx-pocket-tts-int8-2026-01-26, exported with https://github.com/KevinAHM/pocket-tts-onnx-export);
+they are unchanged.

@@ -1,0 +1,5 @@
+EXPORTS
+sodium_init
+crypto_kem_xwing_seed_keypair
+crypto_kem_xwing_enc
+crypto_kem_xwing_dec

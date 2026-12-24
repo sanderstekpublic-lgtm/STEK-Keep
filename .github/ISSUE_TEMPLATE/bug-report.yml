@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a reproducible defect with source code or diagnostic evidence.
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bug reports require technical evidence. Paste the relevant code, diagnostic output or stack trace below.
+
+        Remove provider credentials, passwords, private conversations, recovery codes and device identifiers before posting. Report security vulnerabilities privately using [SECURITY.md](https://github.com/sanderstekpublic-lgtm/STEK-Keep/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Keep version and build
+      placeholder: "K1.1.2 (2136)"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - Android
+        - Ubuntu
+        - More than one
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and observed behavior
+      description: Describe the steps, expected behavior and actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Source code or diagnostic output
+      description: Paste relevant code lines, debug output or a stack trace. A source permalink to the affected lines is also acceptable.
+      placeholder: "Paste the supporting technical evidence here."
+    validations:
+      required: true

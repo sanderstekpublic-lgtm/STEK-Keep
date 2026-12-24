@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Opinions and feature requests
+    url: https://www.reddit.com/r/Keep_SandersTek/
+    about: Discuss Keep in public on Reddit. Keep private data and security reports out of posts.
+  - name: Security vulnerabilities
+    url: https://github.com/sanderstekpublic-lgtm/STEK-Keep/blob/main/SECURITY.md
+    about: Follow the private reporting instructions for security issues.

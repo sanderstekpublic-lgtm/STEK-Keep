@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="mipmap" name="keep_launcher">@mipmap/ic_launcher</item>
+    <color name="keep_ink">#0d0d0e</color>
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/keep_ink</item>
+        <item name="android:windowSplashScreenBackground">@color/keep_ink</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/keep_ink</item>
+    </style>
+</resources>

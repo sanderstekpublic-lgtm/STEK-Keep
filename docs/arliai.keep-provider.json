@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "id": "arliai",
+  "name": "Arli AI",
+  "researched": "2026-12-04",
+  "sources": [
+    "https://www.arliai.com/docs/api/text?lang=en",
+    "https://www.arliai.com/docs/api/models",
+    "https://www.arliai.com/docs/textgen?lang=en",
+    "https://www.arliai.com/quick-start?lang=en",
+    "https://www.arliai.com/pricing",
+    "https://www.arliai.com/pricing?lang=en"
+  ],
+  "endpoint": "https://api.arliai.com/v1/chat/completions",
+  "protocol": "chat-completions",
+  "auth": "bearer",
+  "parameters": [
+    "temperature",
+    "max_completion_tokens"
+  ],
+  "stream": "sse-usage",
+  "discovery": {
+    "path": "/v1/models",
+    "auth": "bearer",
+    "rows": "data",
+    "id": "id"
+  },
+  "status": {
+    "path": "/model/all",
+    "auth": "none",
+    "id": "name",
+    "context": "contextSize",
+    "vision": "vlm",
+    "thinking": "reasoning",
+    "available": "status",
+    "group": "modelGroup",
+    "category": "modelRecommendation",
+    "hourlyTokens": "hourlyTokenUsage",
+    "firstTokenMs": "avgTimeToFirstToken",
+    "totalMs": "avgResponseTime"
+  },
+  "reasoning": {
+    "field": "reasoning_effort",
+    "values": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ]
+  },
+  "plans": [
+    {
+      "name": "Core",
+      "context": 32768,
+      "parallel": 1,
+      "priority": "Standard"
+    },
+    {
+      "name": "Plus",
+      "context": 131072,
+      "parallel": 1,
+      "priority": "Standard"
+    },
+    {
+      "name": "Pro",
+      "context": 262144,
+      "parallel": 2,
+      "priority": "High"
+    },
+    {
+      "name": "Max",
+      "context": 524288,
+      "parallel": 6,
+      "priority": "High"
+    }
+  ],
+  "billing": "subscription",
+  "cache": "unknown",
+  "notes": "Model access depends on the account and API key filter. The effective context limit is the lower of the model window and account cap. Some models do not accept system messages. Reasoning effort behavior depends on the model. The max value is specific to DeepSeek V4. Public timings are typical over 24 hours for the model group, and first-token timing can include reasoning. The catalog reference documents 48-hour usage buckets but does not explicitly identify their time zone. Plans follow the current main pricing page. Older pricing also lists Free and Starter, whose current availability is unconfirmed. Automatic prompt caching is unconfirmed. API mappings were checked against the documentation without a live inference test."
+}
