@@ -220,7 +220,7 @@ So the builds on this page are the only official ones. An app called Keep in eit
 
 ## Research
 
-[**Regex Is All You Need**](docs/research/Regex-Is-All-You-Need-v22.pdf) is the 82-page field manual behind Keep. Nine rules fixed every first-place miss in our recall test. Then we changed the subject. Page 44 shows what went wrong.
+[**Regex Is All You Need**](docs/research/Regex-Is-All-You-Need-v24.pdf) is the 82-page field manual behind Keep. Nine rules fixed every first-place miss in our recall test. Then we changed the subject. Page 16 shows what went wrong.
 
 [Download the replay kit](docs/research/Keep-recall-v22.zip) to run the same questions through K1.1’s Dart code and check the numbers yourself.
 
